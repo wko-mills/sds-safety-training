@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TS Task Training</title>
+<style>
+:root{--g:#1f5c4a;--g2:#e8f1ee;--b:#d0d7d4;--t:#1d2421}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;color:var(--t);background:#f6f8f7;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header .co{font-weight:700;font-size:15px;flex:1}header button{background:#fff;color:var(--g);border:0;border-radius:14px;padding:5px 12px;font-weight:600;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:6px 0 4px}.meta{color:#4b5a55;font-size:13.5px;margin-bottom:6px}.sup{display:inline-block;background:var(--g2);border-radius:6px;padding:3px 8px;font-size:13.5px;margin:4px 0}
+h2{font-size:16px;margin:18px 0 6px;color:var(--g)}p{margin:6px 0}
+details{background:#fff;border:1px solid var(--b);border-radius:8px;padding:8px 12px;margin:10px 0}summary{font-weight:600;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin:6px 0}th,td{border:1px solid var(--b);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--g2)}
+ol.ck{list-style:none;padding:0;margin:8px 0;counter-reset:n}
+ol.ck li{background:#fff;border:1px solid var(--b);border-radius:8px;margin:8px 0;counter-increment:n}
+ol.ck label{display:flex;gap:12px;padding:12px;cursor:pointer;align-items:flex-start}
+ol.ck input{width:26px;height:26px;flex:0 0 26px;margin:0;accent-color:var(--g)}
+ol.ck span:before{content:counter(n) ". ";font-weight:700}
+ol.ck li.on{background:var(--g2);border-color:var(--g)}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--b);padding:10px 14px;margin:16px -14px 0;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+.prog{font-size:14px;margin-bottom:6px}.prog b{color:var(--g)}
+#sign{width:100%;padding:14px;font-size:17px;font-weight:700;border:0;border-radius:10px;background:var(--g);color:#fff}
+#sign:disabled{background:#9fb3ac}.note{font-size:12.5px;color:#55625e;margin-top:6px}
+</style></head><body>
+<header><div class="co">SDS LUMBER — TS Task Training</div><button id="lang" hidden>Español</button></header>
+<main id="m"></main>
+<script>
+var DATA={"slug": "fuel-handling-diesel-gasoline", "dept": "General Safety", "date": "04-15-2026", "sup": "", "form": {"base": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=JSrIGg2wTUuwvWy0zdmEbEWCCBvlb4FOv2h2AnRFNNlUMEZXNlg3VThQWU1HTlFORE1DOExZSzIwOSQlQCN0PWcu", "q1": "r11a635538103477aabece8caea5187f1", "q2": "ra4217edde55f472686c990b251a95676", "q3": "r4fea9f2fc50c4fbebda1e0ce2061b7e9", "q4": "r28b165494bf84eb8ae52f10facd54ac6", "q7": "r57698c5de7f44749b23189ccb164c63a"}, "en": {"task": "Fuel Handling – Diesel & Gasoline", "about": [{"t": "h", "x": "Instructions"}, {"t": "p", "x": "Supervisor, Lead Person or designated trainer will review the following procedures with the employee. During training, the purpose is to ensure that the employee is properly trained in the task or procedures."}, {"t": "h", "x": "Training Checklist"}, {"t": "p", "x": "The person providing the training will review the procedures with the employee. After receiving instructions, the trainee will initial that they understand the step or procedure. The supervisor or trainer must follow up to ensure the employee is performing the job correctly in a safe manner."}, {"t": "h", "x": "Verification"}, {"t": "p", "x": "After completing training, the employee should perform the procedures correctly and consistently each time they perform the task. Any deviation is subject to correction."}], "body": [{"t": "h", "x": "Hazard Recognition"}, {"t": "h", "x": "List hazards recognized in the job and specific PPE or precautions."}, {"t": "tbl", "head": true, "rows": [["Hazards", "PPE", "Special Precautions"], ["Fire / static ignition", "Fire Extinguisher", "Bond/ground before transfer; no smoking or open flame."], ["Skin / eye contact", "Gloves & Eye Protection", "Avoid skin contact; wash if exposed."], ["Vapor inhalation", "—", "Fuel in ventilated areas; avoid breathing vapors."]]}], "items": ["Confirm no smoking or open flame in the fueling area.", "Keep a fire extinguisher at hand during transfer.", "Bond and ground containers before transferring fuel.", "Wear gloves and eye protection; avoid skin contact.", "Fuel in a ventilated area; avoid breathing vapors.", "Stay with the nozzle during the entire transfer.", "Wipe up spills immediately and dispose of properly.", "Secure caps and nozzles when finished."]}, "es": null};
+(function(){
+var Q=new URLSearchParams(location.search);
+function clean(s){return (s||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,60)}
+var sup=clean(Q.get('sup'))||DATA.sup||'';
+var L={en:{lang:'Español',about:'How this training works',haz:'Hazards and PPE',ck:'Training checklist',tip:'Check each item after your trainer reviews it with you.',of:'of',items:'items checked',sign:'Sign off',signN:'Check every item to sign off',note:'Opens the sign-off form. Type your name — your typed name is your electronic signature (RCW 1.80.060).',sup:'Supervisor',dept:'Department',date:'Date'},
+es:{lang:'English',about:'Cómo funciona esta capacitación',haz:'Peligros y EPP',ck:'Lista de capacitación',tip:'Marque cada punto después de que su capacitador lo repase con usted.',of:'de',items:'puntos marcados',sign:'Firmar',signN:'Marque todos los puntos para firmar',note:'Abre el formulario de firma. Escriba su nombre — su nombre escrito es su firma electrónica (RCW 1.80.060).',sup:'Supervisor',dept:'Departamento',date:'Fecha'}};
+var lang=Q.get('lang');try{lang=lang||localStorage.getItem('tsLang')}catch(e){}
+if(!DATA.es)lang='en';if(lang!=='es')lang=(lang==='en'||!DATA.es)?'en':((navigator.language||'').slice(0,2)==='es'?'es':'en');
+var checked={};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function blocks(bs){return bs.map(function(b){
+ if(b.t==='h')return '<h2>'+esc(b.x)+'</h2>';
+ if(b.t==='p')return '<p>'+esc(b.x)+'</p>';
+ if(b.t==='tbl')return '<table>'+b.rows.map(function(r,i){return '<tr>'+r.map(function(c){return (i===0&&b.head?'<th>':'<td>')+esc(c).replace(/\n/g,'<br>')+(i===0&&b.head?'</th>':'</td>')}).join('')+'</tr>'}).join('')+'</table>';
+ return ''}).join('')}
+function render(){
+ var d=DATA[lang]||DATA.en,t=L[lang];document.documentElement.lang=lang;
+ var lb=document.getElementById('lang');lb.hidden=!DATA.es;lb.textContent=t.lang;
+ document.title=d.task+' — TS Task';
+ var h='<h1>'+esc(d.task)+'</h1><div class="meta">'+(DATA.dept?t.dept+': '+esc(lang==='es'&&d.dept?d.dept:DATA.dept)+' · ':'')+(DATA.date?t.date+': '+esc(DATA.date):'')+'</div>';
+ if(sup)h+='<div class="sup">'+t.sup+': '+esc(sup)+'</div>';
+ if(d.about.length)h+='<details><summary>'+t.about+'</summary>'+blocks(d.about)+'</details>';
+ if(d.body.length)h+=blocks(d.body);
+ h+='<h2>'+t.ck+'</h2><p>'+t.tip+'</p><ol class="ck">'+d.items.map(function(x,i){return '<li'+(checked[i]?' class="on"':'')+'><label><input type="checkbox" data-i="'+i+'"'+(checked[i]?' checked':'')+'><span>'+esc(x)+'</span></label></li>'}).join('')+'</ol>';
+ h+='<div class="bar"><div class="prog"><b id="n">0</b> '+t.of+' '+d.items.length+' '+t.items+'</div><button id="sign" disabled></button><div class="note">'+t.note+'</div></div>';
+ document.getElementById('m').innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll('ol.ck input'),function(c){c.onchange=function(){checked[c.dataset.i]=c.checked;c.closest('li').className=c.checked?'on':'';upd()}});
+ document.getElementById('sign').onclick=go;upd()}
+function count(){var n=0;for(var k in checked)if(checked[k])n++;return n}
+function upd(){var N=DATA.en.items.length,n=count(),b=document.getElementById('sign'),t=L[lang];document.getElementById('n').textContent=n;b.disabled=n<N;b.textContent=n<N?t.signN:t.sign}
+function go(){var N=DATA.en.items.length;if(count()<N)return;var F=DATA.form,u=F.base;
+ function a(k,v){if(k&&v)u+='&'+k+'='+encodeURIComponent(v)}
+ a(F.q1,DATA.en.task);a(F.q2,DATA.date);a(F.q3,DATA.dept);a(F.q4,N+' of '+N);a(F.q7,sup);location.href=u}
+document.getElementById('lang').onclick=function(){lang=lang==='en'?'es':'en';try{localStorage.setItem('tsLang',lang)}catch(e){}render();window.scrollTo(0,0)};
+render()})();
+</script></body></html>
